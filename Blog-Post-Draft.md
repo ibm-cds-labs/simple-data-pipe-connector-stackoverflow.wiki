@@ -74,8 +74,7 @@ In the example above I highlighted the `clientId` and `clientSecret` fields. The
 with Stack Overflow and are assigned by Stack Apps when you register a new application. These fields are 
 entered by the user when they create a new Stack Overflow pipe.
 
-The Simple Data Pipe SDK allows connector developers
-to add any properties to this document. In the next section we will show you how to add another property required to authenticate with Stack Overflow.
+The Simple Data Pipe SDK allows connector developers to add and access custom properties on this document. In the next section we will show you how to add another property required to authenticate with Stack Overflow.
 
 ### A Little Housekeeping on the Stack Overflow Connector
 
@@ -148,17 +147,17 @@ If we had all of this information it would enable us to:
 
 * Find questions that we need to answer.
 * Quickly lookup the answers to questions we have already answered.
-* Find out which of our products are most popular, or at least most difficult for developers.
+* Find out which of our products are most popular on Stack Overflow.
 * Run statistics to determine response time, acceptance rate, etc.
 
 You get the picture, so let's make it happen!
 
-## Adding Custom Filters and Paging
+#### Adding Custom Filters and Paging
 
-First, we are going to customize the _Filter_ page by adding a text field for users to enter a tag. We are also going to add a list of paging options.
+First, we are going to customize the _Filter_ page by adding a text field for users to enter a list of custom tags. We are also going to add a list of paging options.
 Finally, we will add a checkbox that will allow a user to specify whether or not  to retrieve the answers.
 
-We start by copying the _pipeDetails.connection.html_ page
+We start by copying the _pipeDetails.tables.html_ page
  from the simple-data-pipe project into the simple-data-pipe-stackoverflow project (_simple-data-pipe/app.templates_ -> simple-data-pipe-connector-stackoverflow/lib/templates_). We then add the following HTML:
  
 ```html
@@ -178,14 +177,13 @@ We start by copying the _pipeDetails.connection.html_ page
 <div class="form_field">
     <input type="checkbox" name="downloadAnswers" id="download_answers" required ng-model="selectedPipe.downloadAnswers"> Download Answers
 </div>
-<div class="form_field">
-    <input type="checkbox" name="downloadAnswers" id="download_answers" required ng-model="selectedPipe.downloadAnswers"> Download Answers
-</div>
 ```
+
+Our new _Filter_ page looks like this:
 
 [[https://raw.githubusercontent.com/wiki/ibm-cds-labs/simple-data-pipe-connector-stackoverflow/img/ss_filter.png]]
 
-We are now storing three new properties in the pipe:
+When a user saves this page we will see these three new properties in the pipe:
 
 <pre>
 {
@@ -301,7 +299,7 @@ Here are the views that we created and can query:
 * `questions/by_tag_answered`: will return the total number accepted questions for a tag.
 * `questions/by_tag_not_answered`: will return the total number of questions that have not been accepted for a tag.
 
-Previously we created a data pipe with 3 custom tags (`apache-spark`,`cloudant`, and `dashdb`).
+Previously we created a data pipe with three custom tags (`apache-spark`,`cloudant`, and `dashdb`).
 
 The first thing we are going to do is look at total questions for each tag. We'll do this by querying the `questions/by_tag` view. For the `cloudant` tag this query would look something like this:
 
