@@ -317,9 +317,12 @@ Here are the results:
 
 So, there have been 476 questions labeled with the tag `cloudant`. If we run the same query for `apache-spark` and `dashdb` we can see which product is the most popular on Stack Overflow:
 
-apache-spark: 502
-cloudant: 476
-dashadb: 58
+| Tag          | # Questions |
+|:-------------|:------------|
+| apache-spark | 502         |
+| cloudant     | 476         |
+| dashdb       | 58          |
+
 
 Let's see how well these products are being supported by querying the `questions/by_tag_not_answered_` view.
 
@@ -333,9 +336,11 @@ Let's see how well these products are being supported by querying the `questions
 
 The results are:
 
-apache-spark: 185 out of 502 = 36.9%
-cloudant: 49 out of 476 = 10.3%
-dashdb: 5 out of 58 = 8.6%
+| Tag          | # Questions | # Unanswered | % Unanswered |
+|:-------------|:------------|:-------------|:-------------|
+| apache-spark | 502         | 185          | 36.9         |
+| cloudant     | 476         | 49           | 10.3         |
+| dashdb       | 58          | 5            | 8.6          |
 
 
 The `apache-spark` tag has, by far, the most open questions of the three tags. We created a search index that allow us to find questions without answers. We can query the `questions/by_tag_answer_status` index as follows:
