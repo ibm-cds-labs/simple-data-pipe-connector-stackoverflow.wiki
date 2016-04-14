@@ -295,11 +295,11 @@ Here is the design document:
 
 Here are the views that we created and can query:
 
-* **questions/by_tag**: will return the total number of questions for a tag.
-* **questions/by_tag_accepted**: will return the total number accepted questions for a tag.
-* **questions/by_tag_not_accepted**: will return the total number of questions that have not been accepted for a tag.
-* **questions/by_tag_answered**: will return the total number accepted questions for a tag.
-* **questions/by_tag_not_answered**: will return the total number of questions that have not been accepted for a tag.
+* `questions/by_tag`: will return the total number of questions for a tag.
+* `questions/by_tag_accepted`: will return the total number accepted questions for a tag.
+* `questions/by_tag_not_accepted`: will return the total number of questions that have not been accepted for a tag.
+* `questions/by_tag_answered`: will return the total number accepted questions for a tag.
+* `questions/by_tag_not_answered`: will return the total number of questions that have not been accepted for a tag.
 
 Previously we created a data pipe with 3 custom tags (`apache-spark`,`cloudant`, and `dashdb`).
 
