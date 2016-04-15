@@ -261,7 +261,7 @@ Let's see how well these products are being supported by querying the `questions
 ]}
 ```
 
-427 of the 476 questions labeled with the tag `cloudant` have been answereed. We can also use the `questions/by_tag_accepted` view to find how many questions have been accepted. Here are the results for all our three tags:
+427 of the 476 questions labeled with the tag `cloudant` have been answered. We can also use the `questions/by_tag_accepted` view to find how many questions have been accepted. Here are the results for all our three tags:
 
 | Tag          | # Questions | # Answered | % Answered | # Accepted | % Accepted |
 |:-------------|:------------|:-----------|:-----------|:-----------|:-----------|
