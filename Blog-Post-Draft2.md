@@ -168,7 +168,7 @@ After we update our code to use these properties and run our pipe we can see the
 As you can see we are now retrieving and associating answers with questions. We've also highlighted a few other important fields:
   
 * **tags**: The tags associated to the question.
-* **is_answered**: The property specified whether or not an answer has been _accepted_ by the user who asked the question.
+* **is_answered**: A boolean specifying whether or not an answer has been _accepted_ by the user who asked the question.
 * **answer_count**: The number of answers to the question.
   
 In the next section we'll use these fields to create custom queries to find the data that we need to gain greater insight into our Stack Overflow developer community.
@@ -225,10 +225,10 @@ We rolled up these views and indexes into a single design document:
 We'll use the following views to query statistics:
 
 * `questions/by_tag`: This will return the total number of questions for a tag.
-* `questions/by_tag_accepted`: This will return the total number accepted questions for a tag.
+* `questions/by_tag_answered`: This will return the total number of answered questions for a tag.
+* `questions/by_tag_not_answered`: This will return the total number of questions that have not been answered for a tag.
+* `questions/by_tag_accepted`: This will return the total number of accepted questions for a tag.
 * `questions/by_tag_not_accepted`: This will return the total number of questions that have not been accepted for a tag.
-* `questions/by_tag_answered`: This will return the total number accepted questions for a tag.
-* `questions/by_tag_not_answered`: This will return the total number of questions that have not been accepted for a tag.
 
 The first thing we are going to do is look at total questions for pipe run with the tags `apache-spark`,`cloudant`, and `dashdb`. We'll do this by querying the `questions/by_tag` view. For the `cloudant` tag this query would look something like this:
 
