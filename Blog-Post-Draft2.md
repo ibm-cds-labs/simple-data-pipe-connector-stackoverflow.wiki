@@ -6,7 +6,7 @@ In this post we are going to show you how to extend the Stack Overflow connector
 
 ### The Simple Data Pipe SDK
 
-As developer advocates one of our jobs is to help developers who are experiencing issues with our products. Most developers turn to Stack Overflow to ask questions when they run into trouble (over 11 million questions asked to date!). We constantly monitor Stack Overflow for questions related to our products, or our personal expertise, to provide as much assistance to developers as possible. We answer a lot of questions, and it would be nice to be able to track and analyze those questions. When we took a look at the bare bones Stack Overflow connector it was easy to see where it was lacking:
+As developer advocates one of our jobs is to help developers who are experiencing issues with our products. Most developers turn to Stack Overflow to ask questions when they run into trouble (over 11 million questions asked to date!). We constantly monitor Stack Overflow for questions related to our products, or our personal expertise, to provide as much assistance to developers as possible. We answer a lot of questions, and it's important that we track and analyze those questions. When we took a look at the bare bones Stack Overflow connector it was easy to see where it was lacking:
 
 * We needed to be able to select less popular and more relevant tags, such as `cloudant` or `apache-spark`.
 * We needed to be able to pull more than 30 questions.
@@ -64,7 +64,7 @@ Every pipe created in the Simple Data Pipe has a correspending document stored i
 
 The Simple Data Pipe SDK allows connector developers to add and access custom properties on this document. Developers can use those properties in code to make decisions on how to pull data from the desired data source.
 
-To get the data that we need from Stack Overflow we identified three new properties: 
+To get the data that we need from Stack Overflow we are going to add three new properties: 
 
 * `customTags`: A comma separated list of tags for questions that should be downloaded from Stack Overflow.
 * `questionCount`: The number of questions to download for each tag.
@@ -172,7 +172,7 @@ As you can see we are now retrieving and associating answers with questions. We'
 * **is_answered**: The property specified whether or not an answer has been _accepted_ by the user who asked the question.
 * **answer_count**: The number of answers to the question.
   
-In the next section we'll use these fields to create custom queries to find that data that matters most to us.
+In the next section we'll use these fields to create custom queries to find the data that matters most to us.
 
 ### Querying the Stack Overflow Data
 
@@ -249,7 +249,7 @@ Here are the results:
 ]}
 ```
 
-So, there have been 476 questions labeled with the tag `cloudant`. If we run the same query for `apache-spark` and `dashdb` we can see which product is the most popular on Stack Overflow:
+There have been 476 questions labeled with the tag `cloudant`. If we run the same query for `apache-spark` and `dashdb` we can see which product is the most popular on Stack Overflow:
 
 | Tag          | # Questions |
 |:-------------|:------------|
@@ -258,9 +258,9 @@ So, there have been 476 questions labeled with the tag `cloudant`. If we run the
 | dashdb       | 58          |
 
 
-Let's see how well these products are being supported by querying the `questions/by_tag_not_answered_` view.
+Let's see how well these products are being supported by querying the `questions/by_tag_answered` view.
 
-`https://account.cloudant.com/stackoverflow_custom/_design/questions/_view/by_tag_not_answered?group=true&key=%22cloudant%22`
+`https://account.cloudant.com/stackoverflow_custom/_design/questions/_view/by_tag_answered?group=true&key=%22cloudant%22`
 
 ```json
 {"rows":[
@@ -268,15 +268,15 @@ Let's see how well these products are being supported by querying the `questions
 ]}
 ```
 
-Here are the results:
+427 of the 476 questions labeled with the tag `cloudant` have been answereed. We can also use the `questions/by_tag_accepted` view to find how many questions have been accepted by the original poster of the question. Here are the results for all our three tags:
 
-| Tag          | # Questions | # Unanswered | % Unanswered |
-|:-------------|:------------|:-------------|:-------------|
-| apache-spark | 502         | 185          | 36.9         |
-| cloudant     | 476         | 49           | 10.3         |
-| dashdb       | 58          | 5            | 8.6          |
+| Tag          | # Questions | # Answered | % Answered | # Accepted | % Accepted |
+|:-------------|:------------|:-----------|:-----------|:-----------|:-----------|
+| apache-spark | 502         | 317        | 63.1       | 193        | 38.4       |
+| cloudant     | 476         | 427        | 89.7       | 339        | 71.2       |
+| dashdb       | 58          | 53         | 91.4       | 39         | 67.2       |
 
-As you can see over 90% of questions tagged with `cloudant` or `dashdb` have been answered while almost 37% of questions tagged with `apache-spark` have gone unanswered. So, let's see if we can find a few of these questions and start answering them.
+As you can see around 90% of questions tagged with `cloudant` or `dashdb` have been answered while almost 37% of questions tagged with `apache-spark` have gone unanswered. So, let's see if we can find a few of these questions and start answering them.
 
 In the design document we created the following search indexes:
 
@@ -284,14 +284,16 @@ In the design document we created the following search indexes:
 * `questions/by_tag_answer_status`: This will return all of the questions that have a tag that matches our query and match our answer param
 
 
-We can query the `questions/by_tag_answer_status` index as follows:
+We can query the `questions/by_tag_answer_status` index passing in the tag and `answered` parameter `= false` as follows:
  
 `https://account.cloudant.com/stackoverflow_custom/_design/questions/_search/by_tag_answer_status?q=tag:%22apache-spark%22+AND+answered:false&include_docs=true&limit=2`
 
-```json
+In this example we have limited our search results to two. The result is two questions _without answers_ that have not been answered:
+
+<pre>
 {
    "total_rows":185,
-   "bookmark":"g1AAAACeeJzLYWBgYMpgTmHQSElKzi9KdUhJMtZLytVNSczRLS5JzEtJLEox1EvOyS9NScwr0ctLLckB6UhyAJJJ8f___8_KYHJz4Hz7AchnSJRCNcmICJPyWEA6DwApoGH3waZxS58Bm8aWBQBIRjFO",
+   ...
    "rows":[
       {
          "id":"f74f323a1c531ef4c5ef6faf3fe2e074",
@@ -366,4 +368,5 @@ We can query the `questions/by_tag_answer_status` index as follows:
       }
    ]
 }
-```
+</pre>
+
