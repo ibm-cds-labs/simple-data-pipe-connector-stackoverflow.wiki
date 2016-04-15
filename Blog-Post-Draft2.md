@@ -15,17 +15,16 @@ As developer advocates one of our jobs is to help developers who are experiencin
 If we had all of this information it would enable us to:
 
 * Find questions that we need to answer.
-* Quickly lookup the answers to questions we have already answered.
 * Find out which of our products are most popular on Stack Overflow.
-* Run statistics to determine response time, acceptance rate, etc.
+* Run statistics to determine response rate, acceptance rate, etc.
 
 It was obvious we needed to extend our connector. Luckily, the Simple Data Pipe SDK allows us to extend almost every part of the connector, including:
  
-* Customizing the user interface for managing and running the connector.
 * Adding custom properties to the connector configuration.
+* Customizing the user interface for managing and running the connector.
 * Massaging or enhancing the data moved from the connector into Cloudant.
 
-### The Simple Data Pipe Database
+### Adding Custom Properties
 
 Every pipe created in the Simple Data Pipe has a correspending document stored in the  `pipe_db` database in Cloudant. This document contains information about the type of pipe (i.e. stackoverflow) and the configuration specific to that pipe. Here is a sample document stored for a Stack Overflow pipe:
 
@@ -119,7 +118,7 @@ When a user saves their filter options we can see the three new properties added
 Now that we have these three properties available to us we need to use them in our connector code. The extent of the changes are too great for this post, but we can see that these properties can be easily accessed from the `pipe` object passed into many of the connector functions, for example:
 
 ```javascript
-this.fetchRecords = function( dataSet, pushRecordFn, done, pipeRunStep, pipeRunStats, pipeRunLog, pipe, pipeRunner ){
+this.fetchRecords = function(dataSet, pushRecordFn, done, pipeRunStep, pipeRunStats, pipeRunLog, pipe, pipeRunner) {
     var tags = pipe.customTags;
     var pageSize = pipe.questionCount;
     var downloadAnswers = pipe.downloadAnswers;
@@ -129,7 +128,7 @@ this.fetchRecords = function( dataSet, pushRecordFn, done, pipeRunStep, pipeRunS
 
 ### The Stack Overflow Question Data Structure
 
-After we update our code to use these properties and run our pipe we can see the questions moved to Cloudant. Here is a sample question document:
+After we update our code to use these properties and run our pipe we can see the questions moved to Cloudant. Here is a sample question:
 
 <pre>
 {
@@ -172,9 +171,9 @@ As you can see we are now retrieving and associating answers with questions. We'
 * **is_answered**: The property specified whether or not an answer has been _accepted_ by the user who asked the question.
 * **answer_count**: The number of answers to the question.
   
-In the next section we'll use these fields to create custom queries to find the data that we need to gain greater insight into Stack Overflow developers using our products.
+In the next section we'll use these fields to create custom queries to find the data that we need to gain greater insight into our Stack Overflow developer community.
 
-### Querying the Stack Overflow Data
+### Querying and Analyzing the Stack Overflow Data
 
 We are going to start by creating a new design document that will allow us to aggregate and search our Stack Overflow data. Specifically, we will create views and search indexes to: 
 
@@ -262,7 +261,7 @@ Let's see how well these products are being supported by querying the `questions
 ]}
 ```
 
-427 of the 476 questions labeled with the tag `cloudant` have been answereed. We can also use the `questions/by_tag_accepted` view to find how many questions have been accepted by the original poster of the question. Here are the results for all our three tags:
+427 of the 476 questions labeled with the tag `cloudant` have been answereed. We can also use the `questions/by_tag_accepted` view to find how many questions have been accepted. Here are the results for all our three tags:
 
 | Tag          | # Questions | # Answered | % Answered | # Accepted | % Accepted |
 |:-------------|:------------|:-----------|:-----------|:-----------|:-----------|
@@ -353,12 +352,18 @@ In this example we have limited our search results to two. The result is two que
 }
 </pre>
 
+From here we can copy the link for a question, go to the Stack Overflow site, and try to help out another developer in need of assistance. 
+
 ### Conclusion and Next Steps
 
-Using the Simple Data Pipe SDK to extend our Stack Overflow connector we have been able to gain real insights into how we support developers on Stack Overflow. We did this by extending the user interface of our basic Stack Overflow connector to give us the ability to choose more relevant data to download. We added new properties to our connector config without database schema changes that we were able to access immediately in code. We created views and search indexes in Cloudant to retrieve important statistics quickly and efficiently.
+Using the Simple Data Pipe SDK to extend our Stack Overflow connector we have been able to gain real insights into how we support developers on Stack Overflow. We did this by extending the user interface of our basic Stack Overflow connector to give us the ability to choose more relevant data to download. We added new properties to our connector config without database schema changes that we were able to access immediately in code. Finally, we created views and search indexes in Cloudant to retrieve important statistics and unanswered questions quickly and efficiently.
 
-We've barely scratched the surface with what we can do with this data. Here are some other things we can do:
+We've barely scratched the surface with what we can do with this data. Here are some potential next steps:
 
 * Create a dashboard for viewing and sharing these statistics.
 * Create an interface for searching previous answers or unanswered questions. 
 * Integrate user information to find the users who are answering the most questions, have the highest % of accepted questions, etc.
+
+You can access the Stack Overflow connector on github at [https://github.com/ibm-cds-labs/simple-data-pipe-connector-stackoverflow](https://github.com/ibm-cds-labs/simple-data-pipe-connector-stackoverflow).
+
+For more information about the Simple Data Pipe and Simple Data Pipe connectors [start here](https://developer.ibm.com/clouddataservices/2016/04/07/simple-data-pipe-connectors/). 
