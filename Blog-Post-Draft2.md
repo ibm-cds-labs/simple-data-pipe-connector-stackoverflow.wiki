@@ -356,7 +356,7 @@ From here we can copy the link for a question, go to the Stack Overflow site, an
 
 ### Conclusion and Next Steps
 
-Using the Simple Data Pipe SDK to extend our Stack Overflow connector we have been able to gain real insights into how we support developers on Stack Overflow. We did this by extending the user interface of our basic Stack Overflow connector to give us the ability to choose more relevant data to download. We added new properties to our connector config without database schema changes that we were able to access immediately in code. Finally, we created views and search indexes in Cloudant to retrieve important statistics and unanswered questions quickly and efficiently.
+Using the Simple Data Pipe SDK to extend our Stack Overflow connector we have been able to gain real insights into how we support developers. We did this by extending the user interface of our basic Stack Overflow connector to give us the ability to choose more relevant data to download. We added new properties to our connector config that we were able to access immediately in code and without database schema changes. Finally, we created views and search indexes in Cloudant to retrieve important statistics and unanswered questions quickly and efficiently.
 
 We've barely scratched the surface with what we can do with this data. Here are some potential next steps:
 
