@@ -172,7 +172,7 @@ As you can see we are now retrieving and associating answers with questions. We'
 * **is_answered**: The property specified whether or not an answer has been _accepted_ by the user who asked the question.
 * **answer_count**: The number of answers to the question.
   
-In the next section we'll use these fields to create custom queries to find the data that matters most to us.
+In the next section we'll use these fields to create custom queries to find the data that we need to gain greater insight into Stack Overflow developers using our products.
 
 ### Querying the Stack Overflow Data
 
@@ -181,12 +181,6 @@ We are going to start by creating a new design document that will allow us to ag
 * Get the number of questions for a tag that have or have not been answered.
 * Get the number of questions for a tag that have or have not been accepted (by the owner of the question).
 * Get a list of questions for a tag that have no answers.
-
-This will allow us to:
-
-* Determine which products are the most popular.
-* Determine which products are being best supported by looking at the % of questions answered.
-* Find a list of questions that do not have answers, so we can provide better support to those developers.  
 
 We rolled up these views and indexes into a single design document:
 
@@ -264,7 +258,7 @@ Let's see how well these products are being supported by querying the `questions
 
 ```json
 {"rows":[
-    {"key":"cloudant","value":49}
+    {"key":"cloudant","value":427}
 ]}
 ```
 
@@ -283,12 +277,11 @@ In the design document we created the following search indexes:
 * `questions/by_tag`: This will return all of the questions that have a tag that matches our query.
 * `questions/by_tag_answer_status`: This will return all of the questions that have a tag that matches our query and match our answer param
 
-
 We can query the `questions/by_tag_answer_status` index passing in the tag and `answered` parameter `= false` as follows:
  
 `https://account.cloudant.com/stackoverflow_custom/_design/questions/_search/by_tag_answer_status?q=tag:%22apache-spark%22+AND+answered:false&include_docs=true&limit=2`
 
-In this example we have limited our search results to two. The result is two questions _without answers_ that have not been answered:
+In this example we have limited our search results to two. The result is two questions _without answers_:
 
 <pre>
 {
@@ -311,10 +304,7 @@ In this example we have limited our search results to two. The result is two que
             "owner":{
                "reputation":24,
                "user_id":1935652,
-               "user_type":"registered",
-               "profile_image":"https://www.gravatar.com/avatar/08f8b49c4d6d3f06b863b932a8aa507c?s=128&d=identicon&r=PG",
-               "display_name":"loba76",
-               "link":"http://stackoverflow.com/users/1935652/loba76"
+               ...
             },
             "is_answered":false,
             "view_count":3,
@@ -326,7 +316,7 @@ In this example we have limited our search results to two. The result is two que
             "link":"http://stackoverflow.com/questions/36616897/task-data-locality-no-pref-when-is-it-used",
             "title":"Task data locality NO_PREF. When is it used?",
             "body":"According to Spark doc, there are 5 levels of data locality...",
-            "pt_type":"custom"
+            ...
          }
       },
       {
@@ -335,23 +325,16 @@ In this example we have limited our search results to two. The result is two que
             3.241180419921875,
             26
          ],
-         "fields":{
-
-         },
+         "fields":{},
          "doc":{
-            "_id":"d173ca7647eac111020df96c264137bc",
-            "_rev":"1-da417d2f33a20d20a387ecc85bdb5633",
+            ...
             "tags":[
                "apache-spark"
             ],
             "owner":{
                "reputation":143,
                "user_id":5245972,
-               "user_type":"registered",
-               "accept_rate":60,
-               "profile_image":"https://www.gravatar.com/avatar/f6b46c1326c67bb81409355824908f90?s=128&d=identicon&r=PG&f=1",
-               "display_name":"Kramer Li",
-               "link":"http://stackoverflow.com/users/5245972/kramer-li"
+               ...
             },
             "is_answered":false,
             "view_count":12,
@@ -363,10 +346,19 @@ In this example we have limited our search results to two. The result is two que
             "link":"http://stackoverflow.com/questions/36549142/can-i-use-checkpoint-for-spark-in-this-way",
             "title":"Can I use checkpoint for Spark in this way?",
             "body":"The spark doc said about checkpoint...",
-            "pt_type":"custom"
+            ...
          }
       }
    ]
 }
 </pre>
 
+### Conclusion and Next Steps
+
+Using the Simple Data Pipe SDK to extend our Stack Overflow connector we have been able to gain real insights into how we support developers on Stack Overflow. We did this by extending the user interface of our basic Stack Overflow connector to give us the ability to choose more relevant data to download. We added new properties to our connector config without database schema changes that we were able to access immediately in code. We created views and search indexes in Cloudant to retrieve important statistics quickly and efficiently.
+
+We've barely scratched the surface with what we can do with this data. Here are some other things we can do:
+
+* Create a dashboard for viewing and sharing these statistics.
+* Create an interface for searching previous answers or unanswered questions. 
+* Integrate user information to find the users who are answering the most questions, have the highest % of accepted questions, etc.
