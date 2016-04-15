@@ -4,7 +4,7 @@ In [this tutorial](https://github.com/ibm-cds-labs/simple-data-pipe-connector-oa
 
 In this post we are going to show you how to extend the Stack Overflow connector to provide real value and solve real problems. We'll show you how we use it to monitor the products we support, improve our responsiveness, and most importantly help our fellow developers.
 
-### The Stack Overflow Connector
+### The Simple Data Pipe SDK
 
 As developer advocates one of our jobs is to help developers who are experiencing issues with our products. Most developers turn to Stack Overflow to ask questions when they run into trouble (over 11 million questions asked to date!). We constantly monitor Stack Overflow for questions related to our products, or our personal expertise, to provide as much assistance to developers as possible. We answer a lot of questions, and it's important that we track and analyze those questions. When we took a look at the bare bones Stack Overflow connector it was easy to see where it was lacking:
 
